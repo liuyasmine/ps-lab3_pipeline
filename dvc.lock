@@ -1,0 +1,141 @@
+schema: '2.0'
+stages:
+  prepare_subset:
+    cmd: python src/prepare_subset.py
+    deps:
+    - path: params.yaml
+      hash: md5
+      md5: 46180da17468f7e0a07f7dff3b72e657
+      size: 493
+    - path: src/prepare_subset.py
+      hash: md5
+      md5: 2aa27ca425be51f8a55adae23ed12d38
+      size: 1778
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 195d40c5e12f156afd04a460da364a06.dir
+      size: 11593872
+      nfiles: 42
+  build_manifest:
+    cmd: python src/build_manifest.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 195d40c5e12f156afd04a460da364a06.dir
+      size: 11593872
+      nfiles: 42
+    - path: params.yaml
+      hash: md5
+      md5: 46180da17468f7e0a07f7dff3b72e657
+      size: 493
+    - path: src/build_manifest.py
+      hash: md5
+      md5: 9fcb8289664e6a7193272400c33f58a8
+      size: 2573
+    outs:
+    - path: data/manifests/clean.jsonl
+      hash: md5
+      md5: 83b1497baf905f8798d0fb68bbbb477f
+      size: 12891
+  text_to_phoneme:
+    cmd: python src/text_to_phoneme.py
+    deps:
+    - path: data/manifests/clean.jsonl
+      hash: md5
+      md5: 83b1497baf905f8798d0fb68bbbb477f
+      size: 12891
+    - path: params.yaml
+      hash: md5
+      md5: 46180da17468f7e0a07f7dff3b72e657
+      size: 493
+    - path: src/text_to_phoneme.py
+      hash: md5
+      md5: f1ec947a0da965750cbb2c0f4c4a2981
+      size: 2105
+    outs:
+    - path: data/manifests/phonemized.jsonl
+      hash: md5
+      md5: 58031de100ab9e128dd8ecd0209772a8
+      size: 20002
+  add_noise:
+    cmd: python src/add_noise.py
+    deps:
+    - path: data/manifests/phonemized.jsonl
+      hash: md5
+      md5: 58031de100ab9e128dd8ecd0209772a8
+      size: 20002
+    - path: params.yaml
+      hash: md5
+      md5: 46180da17468f7e0a07f7dff3b72e657
+      size: 493
+    - path: src/add_noise.py
+      hash: md5
+      md5: ad027804ecb80553a3539f289e18e1a3
+      size: 3112
+    outs:
+    - path: data/manifests/noisy.jsonl
+      hash: md5
+      md5: 3725849d99571af80d734bb1592259ef
+      size: 144894
+    - path: data/noisy
+      hash: md5
+      md5: 3ba0703da16aa11c9e45203c808ef8fe.dir
+      size: 81118240
+      nfiles: 280
+  run_inference:
+    cmd: python src/run_inference.py
+    deps:
+    - path: data/manifests/noisy.jsonl
+      hash: md5
+      md5: 3725849d99571af80d734bb1592259ef
+      size: 144894
+    - path: params.yaml
+      hash: md5
+      md5: 46180da17468f7e0a07f7dff3b72e657
+      size: 493
+    - path: src/run_inference.py
+      hash: md5
+      md5: b012f91494e0c09251e9f39d72b5fccd
+      size: 2932
+    outs:
+    - path: data/manifests/predictions.jsonl
+      hash: md5
+      md5: 118f575752a66c8243db8ea008d796aa
+      size: 199131
+  evaluate_per:
+    cmd: python src/evaluate_per.py
+    deps:
+    - path: data/manifests/predictions.jsonl
+      hash: md5
+      md5: 118f575752a66c8243db8ea008d796aa
+      size: 199131
+    - path: params.yaml
+      hash: md5
+      md5: 46180da17468f7e0a07f7dff3b72e657
+      size: 493
+    - path: src/evaluate_per.py
+      hash: md5
+      md5: 268bbf2d8cb103a84f41f8e91506e496
+      size: 4180
+    outs:
+    - path: results/metrics/per.json
+      hash: md5
+      md5: 787f24506aa502960931aeb2e01312ab
+      size: 26052
+  plot_per:
+    cmd: python src/plot_per.py
+    deps:
+    - path: results/metrics/per.json
+      hash: md5
+      md5: 787f24506aa502960931aeb2e01312ab
+      size: 26052
+    - path: src/plot_per.py
+      hash: md5
+      md5: 2d7c86bf67a745997019ac485b3952fe
+      size: 848
+    outs:
+    - path: results/figures/per_vs_snr.png
+      hash: md5
+      md5: c9e1dda1a03ef85ef2c56826a071db6b
+      size: 26334

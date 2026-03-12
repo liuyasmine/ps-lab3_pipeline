@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# system files
+.DS_Store
+
+# large data
+data/raw/
+data/noisy/
+results/

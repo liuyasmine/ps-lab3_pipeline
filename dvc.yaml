@@ -5,11 +5,11 @@ stages:
     - params.yaml
     - src/prepare_subset.py
     outs:
-    - data/raw/en
+    - data/raw
   build_manifest:
     cmd: python src/build_manifest.py
     deps:
-    - data/raw/en/transcripts.tsv
+    - data/raw
     - params.yaml
     - src/build_manifest.py
     outs:

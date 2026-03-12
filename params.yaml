@@ -1,5 +1,6 @@
 languages:
   - en
+  - fr
 
 data_dir: data/raw
 manifest_dir: data/manifests
@@ -15,6 +16,7 @@ phonemizer:
   backend: espeak-ng
   language_map:
     en: en-us
+    fr: fr-fr
   espeak_library: /opt/homebrew/Cellar/espeak-ng/1.52.0/lib/libespeak-ng.dylib
 
 noise:
