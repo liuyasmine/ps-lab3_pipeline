@@ -4,8 +4,8 @@ This project builds a DVC pipeline to test the performance of a phoneme ASR mode
 
 ## Current progress
 
-The dataset subset preparation stage, the clean manifest stage, and the text-to-phoneme stage have been implemented.
-The project can now generate a phonemized manifest from local audio files and transcripts.
+The dataset subset preparation stage, the clean manifest stage, the text-to-phoneme stage, and the noise addition stage have been implemented.
+The project can now generate noisy audio files at different SNR levels and create a noisy manifest for later inference and evaluation.
 
 ## Main files
 
@@ -18,9 +18,10 @@ The project can now generate a phonemized manifest from local audio files and tr
 
 ## Current command
 
-dvc stage add -n text_to_phoneme \
-  -d src/text_to_phoneme.py \
+dvc stage add -n add_noise \
+  -d src/add_noise.py \
   -d params.yaml \
-  -d data/manifests/clean.jsonl \
-  -o data/manifests/phonemized.jsonl \
-  python src/text_to_phoneme.py
+  -d data/manifests/phonemized.jsonl \
+  -o data/manifests/noisy.jsonl \
+  -o data/noisy \
+  python src/add_noise.py

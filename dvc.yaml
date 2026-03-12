@@ -22,3 +22,12 @@ stages:
     - src/text_to_phoneme.py
     outs:
     - data/manifests/phonemized.jsonl
+  add_noise:
+    cmd: python src/add_noise.py
+    deps:
+    - data/manifests/phonemized.jsonl
+    - params.yaml
+    - src/add_noise.py
+    outs:
+    - data/manifests/noisy.jsonl
+    - data/noisy
