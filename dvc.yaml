@@ -39,3 +39,11 @@ stages:
     - src/run_inference.py
     outs:
     - data/manifests/predictions.jsonl
+  evaluate_per:
+    cmd: python src/evaluate_per.py
+    deps:
+    - data/manifests/predictions.jsonl
+    - params.yaml
+    - src/evaluate_per.py
+    outs:
+    - results/metrics/per.json
