@@ -4,8 +4,8 @@ This project builds a DVC pipeline to test the performance of a phoneme ASR mode
 
 ## Current progress
 
-The dataset subset preparation stage, the clean manifest stage, the text-to-phoneme stage, the noise addition stage, the inference stage, the evaluation stage, and the plotting stage have been implemented.
-The project can now generate a PER curve across different noise levels.
+The pipeline has been extended from English-only processing to multilingual processing with English and French.
+The evaluation stage now reports PER by language and by noise level, and the plotting stage generates a figure with one curve per language together with a mean curve.
 
 ## Main files
 
@@ -16,11 +16,3 @@ The project can now generate a PER curve across different noise levels.
 - `data/manifests/` for manifests
 - `results/` for outputs
 
-## Current command
-
-pip install matplotlib
-dvc stage add -n plot_per \
-  -d src/plot_per.py \
-  -d results/metrics/per.json \
-  -o results/figures/per_vs_snr.png \
-  python src/plot_per.py
