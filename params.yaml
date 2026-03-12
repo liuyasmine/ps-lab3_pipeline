@@ -10,3 +10,8 @@ dataset:
   name: google/fleurs
   split: validation
   max_samples: 20
+
+phonemizer:
+  backend: espeak-ng
+  language_map:
+    en: en-us

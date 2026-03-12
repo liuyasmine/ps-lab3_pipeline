@@ -14,3 +14,11 @@ stages:
     - src/build_manifest.py
     outs:
     - data/manifests/clean.jsonl
+  text_to_phoneme:
+    cmd: python src/text_to_phoneme.py
+    deps:
+    - data/manifests/clean.jsonl
+    - params.yaml
+    - src/text_to_phoneme.py
+    outs:
+    - data/manifests/phonemized.jsonl
