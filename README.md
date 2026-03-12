@@ -4,8 +4,8 @@ This project builds a DVC pipeline to test the performance of a phoneme ASR mode
 
 ## Current progress
 
-The dataset subset preparation stage, the clean manifest stage, the text-to-phoneme stage, the noise addition stage, the inference stage, and the evaluation stage have been implemented.
-The project can now compute phoneme error rate (PER) from model predictions across different noise levels.
+The dataset subset preparation stage, the clean manifest stage, the text-to-phoneme stage, the noise addition stage, the inference stage, the evaluation stage, and the plotting stage have been implemented.
+The project can now generate a PER curve across different noise levels.
 
 ## Main files
 
@@ -18,10 +18,9 @@ The project can now compute phoneme error rate (PER) from model predictions acro
 
 ## Current command
 
-pip install transformers torch
-dvc stage add -n evaluate_per \
-  -d src/evaluate_per.py \
-  -d params.yaml \
-  -d data/manifests/predictions.jsonl \
-  -o results/metrics/per.json \
-  python src/evaluate_per.py
+pip install matplotlib
+dvc stage add -n plot_per \
+  -d src/plot_per.py \
+  -d results/metrics/per.json \
+  -o results/figures/per_vs_snr.png \
+  python src/plot_per.py

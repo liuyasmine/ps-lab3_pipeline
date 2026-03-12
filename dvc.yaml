@@ -47,3 +47,10 @@ stages:
     - src/evaluate_per.py
     outs:
     - results/metrics/per.json
+  plot_per:
+    cmd: python src/plot_per.py
+    deps:
+    - results/metrics/per.json
+    - src/plot_per.py
+    outs:
+    - results/figures/per_vs_snr.png
