@@ -4,9 +4,8 @@ This project builds a DVC pipeline to test the performance of a phoneme ASR mode
 
 ## Current progress
 
-The dataset subset preparation stage and the clean manifest stage have been implemented.
-A small English subset was downloaded and saved locally as `.wav` files with a `transcripts.tsv` file.
-The project can now generate a `clean.jsonl` manifest from local audio files and transcripts.
+The dataset subset preparation stage, the clean manifest stage, and the text-to-phoneme stage have been implemented.
+The project can now generate a phonemized manifest from local audio files and transcripts.
 
 ## Main files
 
@@ -19,9 +18,9 @@ The project can now generate a `clean.jsonl` manifest from local audio files and
 
 ## Current command
 
-dvc stage add -n build_manifest \
-  -d src/build_manifest.py \
+dvc stage add -n text_to_phoneme \
+  -d src/text_to_phoneme.py \
   -d params.yaml \
-  -d data/raw/en/transcripts.tsv \
-  -o data/manifests/clean.jsonl \
-  python src/build_manifest.py
+  -d data/manifests/clean.jsonl \
+  -o data/manifests/phonemized.jsonl \
+  python src/text_to_phoneme.py
