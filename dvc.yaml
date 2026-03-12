@@ -31,3 +31,11 @@ stages:
     outs:
     - data/manifests/noisy.jsonl
     - data/noisy
+  run_inference:
+    cmd: python src/run_inference.py
+    deps:
+    - data/manifests/noisy.jsonl
+    - params.yaml
+    - src/run_inference.py
+    outs:
+    - data/manifests/predictions.jsonl
