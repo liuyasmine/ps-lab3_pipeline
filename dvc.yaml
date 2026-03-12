@@ -1,0 +1,8 @@
+stages:
+  prepare_subset:
+    cmd: python src/prepare_subset.py
+    deps:
+    - params.yaml
+    - src/prepare_subset.py
+    outs:
+    - data/raw/en

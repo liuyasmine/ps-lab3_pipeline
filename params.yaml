@@ -1,0 +1,12 @@
+languages:
+  - en
+
+data_dir: data/raw
+manifest_dir: data/manifests
+
+sample_rate: 16000
+
+dataset:
+  name: google/fleurs
+  split: validation
+  max_samples: 20
